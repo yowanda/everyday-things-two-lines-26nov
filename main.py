@@ -26,6 +26,13 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
+    # Runtime validation: read the file back and confirm the entry is
+    # exactly two lines and within the 1-400 character limit.
+    with open(path, "r", encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    lines = written.splitlines()
+    assert len(lines) == 2, f"entry must be 2 lines, got {len(lines)}"
+    assert 1 <= len(written) <= 400, f"entry must be 1-400 chars, got {len(written)}"
 
 
 if __name__ == "__main__":
